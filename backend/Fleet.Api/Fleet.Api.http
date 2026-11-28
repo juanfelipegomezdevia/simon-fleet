@@ -1,7 +1,30 @@
 @host = https://localhost:7212
+@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6InVzZXIiLCJyb2xlIjoiVXNlciIsImlzcyI6InNpbW9uLWZsZWV0IiwiaWF0IjoxNzk1ODg1MDE0LCJleHAiOjE3OTU4ODg2MTR9.kZZhonU5qJYRrCeT2xETVrB16wprU6fm_Wy8Z86gROs
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6ImFkbWluIiwicm9sZSI6IkFkbWluIiwiaXNzIjoic2ltb24tZmxlZXQiLCJpYXQiOjE3OTU4ODUwNTAsImV4cCI6MTc5NTg4ODY1MH0.FlvjD094P69liZ5tqfzVzCkE3XEs-Jk3I6t6GIKr5pg
 
-### Login admin
+### 1. Login user
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "user", "password": "User123!" }
+
+### 2. Login admin
 POST {{host}}/api/auth/login
 Content-Type: application/json
 
 { "username": "admin", "password": "Admin123!" }
+
+### 3. Sin token (esperado: 401)
+GET {{host}}/api/me
+
+### 4. Con token de user (esperado: 200)
+GET {{host}}/api/me
+Authorization: Bearer {{userToken}}
+
+### 5. Token de user en ruta admin (esperado: 403)
+GET {{host}}/api/admin/ping
+Authorization: Bearer {{userToken}}
+
+### 6. Token de admin en ruta admin (esperado: 200)
+GET {{host}}/api/admin/ping
+Authorization: Bearer {{adminToken}}
