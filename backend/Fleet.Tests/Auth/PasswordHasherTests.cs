@@ -36,4 +36,4 @@ public class PasswordHasherTests
     {
         Assert.False(_hasher.Verify("Admin123!", badHash));
     }
-}s
+}
