@@ -24,7 +24,7 @@ public sealed class FuelPredictorOptions
     public double AlertThresholdHours { get; init; } = 1.0;
     public int MinSamples { get; init; } = 3;
     public TimeSpan MinSpan { get; init; } = TimeSpan.FromSeconds(30);
-    public TimeSpan Window { get; init; } = TimeSpan.FromMinutes(15);
+    public TimeSpan Window { get; init; } = TimeSpan.FromMinutes(30);
     public double RefuelJumpLiters { get; init; } = 3.0;
     public double MinConsumptionLph { get; init; } = 0.1;
 }

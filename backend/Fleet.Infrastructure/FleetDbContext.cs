@@ -9,6 +9,7 @@ public class FleetDbContext(DbContextOptions<FleetDbContext> options) : DbContex
     public DbSet<User> Users => Set<User>();
     public DbSet<Device> Devices => Set<Device>();
     public DbSet<SensorReading> Readings => Set<SensorReading>();
+    public DbSet<Alert> Alerts => Set<Alert>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -30,6 +31,13 @@ public class FleetDbContext(DbContextOptions<FleetDbContext> options) : DbContex
             e.HasIndex(r => new { r.DeviceId, r.Timestamp });
             e.HasOne<Device>().WithMany().HasForeignKey(r => r.DeviceId);
         });
+        b.Entity<Alert>(e =>
+        {
+            // Consulta frecuente: "¿este dispositivo tiene una alerta activa?"
+            e.HasIndex(a => new { a.DeviceId, a.ResolvedAt });
+            e.HasOne<Device>().WithMany().HasForeignKey(a => a.DeviceId);
+        });
+
     }
 }
 

@@ -1,7 +1,6 @@
 @host = https://localhost:7212
-@userToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6InVzZXIiLCJyb2xlIjoiVXNlciIsImlzcyI6InNpbW9uLWZsZWV0IiwiaWF0IjoxNzk1ODg1MDE0LCJleHAiOjE3OTU4ODg2MTR9.kZZhonU5qJYRrCeT2xETVrB16wprU6fm_Wy8Z86gROs
-@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6ImFkbWluIiwicm9sZSI6IkFkbWluIiwiaXNzIjoic2ltb24tZmxlZXQiLCJpYXQiOjE3OTU4ODUwNTAsImV4cCI6MTc5NTg4ODY1MH0.FlvjD094P69liZ5tqfzVzCkE3XEs-Jk3I6t6GIKr5pg
-
+@userToken =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6InVzZXIiLCJyb2xlIjoiVXNlciIsImlzcyI6InNpbW9uLWZsZWV0IiwiaWF0IjoxNzk1ODkxNzk1LCJleHAiOjE3OTU4OTUzOTV9.r-PIDalPqQW_xApU-_T26Wc-VIlZmEtuRei4guJppRg
+@adminToken =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6ImFkbWluIiwicm9sZSI6IkFkbWluIiwiaXNzIjoic2ltb24tZmxlZXQiLCJpYXQiOjE3OTU4OTE4MjMsImV4cCI6MTc5NTg5NTQyM30.3wxQZ3pNOUIvyWRYO7vSzcjXI_Id63Quu3vnaMsxy60
 ### 1. Login user
 POST {{host}}/api/auth/login
 Content-Type: application/json
@@ -64,3 +63,142 @@ Authorization: Bearer {{adminToken}}
 Content-Type: application/json
 
 { "deviceCode": "NO-EXISTE", "latitude": 4.7, "longitude": -74, "speedKmh": 10, "fuelLiters": 10, "temperatureC": 70 }
+
+
+### Lectura de prueba (cambiar timestamp y fuelLiters según la tabla)
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 10.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T10:00:00Z"
+}
+
+
+
+
+### Lectura 1 - esperado: alert None, status InsufficientData
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 10.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T10:00:00Z"
+}
+
+### Lectura 2 - esperado: alert None, status InsufficientData
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 9.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T10:10:00Z"
+}
+
+### Lectura 3 - esperado: alert None, status Ok
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 8.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T10:20:00Z"
+}
+
+### Lectura 4 - esperado: alert None, status Ok
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 7.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T10:30:00Z"
+}
+
+### Lectura 5 - esperado: alert None, status Ok
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 6.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T10:40:00Z"
+}
+
+### Lectura 6 - esperado: alert Open, status Alert
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 5.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T10:50:00Z"
+}
+
+### Lectura 7 - esperado: alert None (no duplica), status Alert
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 4.5,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T11:00:00Z"
+}
+
+### Lectura 8 - esperado: alert Resolve, status InsufficientData (recarga)
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-91BC-QW21",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 60,
+  "fuelLiters": 50,
+  "temperatureC": 88,
+  "timestamp": "2026-11-27T11:10:00Z"
+}
