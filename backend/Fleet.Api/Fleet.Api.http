@@ -28,3 +28,39 @@ Authorization: Bearer {{userToken}}
 ### 6. Token de admin en ruta admin (esperado: 200)
 GET {{host}}/api/admin/ping
 Authorization: Bearer {{adminToken}}
+
+
+### 7. Lectura válida (esperado: 201)
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-7F3A-XC54",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 55,
+  "fuelLiters": 40,
+  "temperatureC": 88
+}
+
+### 8. Combustible mayor al tanque (esperado: 400)
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "deviceCode": "DEV-7F3A-XC54",
+  "latitude": 4.711,
+  "longitude": -74.072,
+  "speedKmh": 55,
+  "fuelLiters": 500,
+  "temperatureC": 88
+}
+
+### 9. Dispositivo inexistente (esperado: 404)
+POST {{host}}/api/readings
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{ "deviceCode": "NO-EXISTE", "latitude": 4.7, "longitude": -74, "speedKmh": 10, "fuelLiters": 10, "temperatureC": 70 }

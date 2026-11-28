@@ -1,5 +1,7 @@
 using Fleet.Api.Auth;
 using Fleet.Domain.Auth;
+using Fleet.Domain.Entities;
+using Fleet.Domain.Readings;
 using Fleet.Infrastructure;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
@@ -70,7 +72,49 @@ app.MapGet("/api/admin/ping", () => Results.Ok(new { message = "pong, eres admin
 
 
 
+app.MapPost("/api/readings", async (ReadingRequest req, FleetDbContext db) =>
+{
+    var device = await db.Devices.FirstOrDefaultAsync(d => d.Code == req.DeviceCode);
+    if (device is null)
+        return Results.NotFound(new { error = $"Dispositivo '{req.DeviceCode}' no existe." });
+
+    var now = DateTime.UtcNow;
+    var timestamp = (req.Timestamp ?? now).ToUniversalTime();
+
+    var input = new ReadingInput(req.Latitude, req.Longitude, req.SpeedKmh,
+        req.FuelLiters, req.TemperatureC, timestamp);
+
+    var errors = ReadingValidator.Validate(input, device.TankCapacityLiters, now);
+    if (errors.Count > 0)
+        return Results.ValidationProblem(new Dictionary<string, string[]> { ["reading"] = errors.ToArray() });
+
+    var reading = new SensorReading
+    {
+        DeviceId = device.Id,
+        Timestamp = timestamp,
+        Latitude = req.Latitude,
+        Longitude = req.Longitude,
+        SpeedKmh = req.SpeedKmh,
+        FuelLiters = req.FuelLiters,
+        TemperatureC = req.TemperatureC
+    };
+    db.Readings.Add(reading);
+    await db.SaveChangesAsync();
+
+    return Results.Created($"/api/readings/{reading.Id}", new { reading.Id });
+}).RequireAuthorization("AdminOnly");
+
+
 app.Run();
 
 public record LoginRequest(string Username, string Password);
 public record LoginResponse(string Token, string Username, string Role);
+
+public record ReadingRequest(
+    string DeviceCode,
+    double Latitude,
+    double Longitude,
+    double SpeedKmh,
+    double FuelLiters,
+    double TemperatureC,
+    DateTime? Timestamp);
