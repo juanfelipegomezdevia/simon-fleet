@@ -10,6 +10,12 @@ public class FleetDbContext(DbContextOptions<FleetDbContext> options) : DbContex
     public DbSet<Device> Devices => Set<Device>();
     public DbSet<SensorReading> Readings => Set<SensorReading>();
     public DbSet<Alert> Alerts => Set<Alert>();
+    protected override void ConfigureConventions(ModelConfigurationBuilder c)
+    {
+        c.Properties<DateTime>().HaveConversion<UtcDateTimeConverter>();
+        c.Properties<DateTime?>().HaveConversion<NullableUtcDateTimeConverter>();
+    }
+
 
     protected override void OnModelCreating(ModelBuilder b)
     {

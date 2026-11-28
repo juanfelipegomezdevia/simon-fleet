@@ -1,6 +1,6 @@
 @host = https://localhost:7212
-@userToken =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6InVzZXIiLCJyb2xlIjoiVXNlciIsImlzcyI6InNpbW9uLWZsZWV0IiwiaWF0IjoxNzk1ODkxNzk1LCJleHAiOjE3OTU4OTUzOTV9.r-PIDalPqQW_xApU-_T26Wc-VIlZmEtuRei4guJppRg
-@adminToken =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6ImFkbWluIiwicm9sZSI6IkFkbWluIiwiaXNzIjoic2ltb24tZmxlZXQiLCJpYXQiOjE3OTU4OTE4MjMsImV4cCI6MTc5NTg5NTQyM30.3wxQZ3pNOUIvyWRYO7vSzcjXI_Id63Quu3vnaMsxy60
+@userToken eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyIiwibmFtZSI6InVzZXIiLCJyb2xlIjoiVXNlciIsImlzcyI6InNpbW9uLWZsZWV0IiwiaWF0IjoxNzk1OTA2ODQ5LCJleHAiOjE3OTU5MTA0NDl9.PaFsqQID-dxygFujO4aDpYhb2EHh_AziS6i3QFxvsm0
+@adminToken =eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwibmFtZSI6ImFkbWluIiwicm9sZSI6IkFkbWluIiwiaXNzIjoic2ltb24tZmxlZXQiLCJpYXQiOjE3OTU5MDY4NzQsImV4cCI6MTc5NTkxMDQ3NH0.VuGdm630FKF3JqSLIuZK4KbEDUSrPgwjd-Z9V9cpgb4
 ### 1. Login user
 POST {{host}}/api/auth/login
 Content-Type: application/json
@@ -202,3 +202,32 @@ Content-Type: application/json
   "temperatureC": 88,
   "timestamp": "2026-11-27T11:10:00Z"
 }
+
+
+
+### 10. Dispositivos como USER (códigos enmascarados, sin hasActiveAlert)
+GET {{host}}/api/devices
+Authorization: Bearer {{userToken}}
+
+### 11. Dispositivos como ADMIN (códigos reales, con hasActiveAlert)
+GET {{host}}/api/devices
+Authorization: Bearer {{adminToken}}
+
+### 12. Historial del dispositivo 2 (las 8 lecturas de prueba)
+GET {{host}}/api/devices/2/readings
+Authorization: Bearer {{userToken}}
+
+### 13. Dispositivo inexistente (esperado: 404)
+GET {{host}}/api/devices/999/readings
+Authorization: Bearer {{userToken}}
+
+### 14. Alertas como USER (esperado: 403)
+GET {{host}}/api/alerts
+Authorization: Bearer {{userToken}}
+
+### 15. Alertas como ADMIN (esperado: 200)
+GET {{host}}/api/alerts
+Authorization: Bearer {{adminToken}}
+
+### 16. Sin token (esperado: 401)
+GET {{host}}/api/devices

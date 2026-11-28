@@ -1,14 +1,15 @@
+using System.Security.Claims;
 using Fleet.Api.Auth;
+using Fleet.Api.Endpoints;
+using Fleet.Domain.Alerts;
 using Fleet.Domain.Auth;
 using Fleet.Domain.Entities;
+using Fleet.Domain.Fuel;
 using Fleet.Domain.Readings;
 using Fleet.Infrastructure;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
-using Fleet.Domain.Alerts;
-using Fleet.Domain.Fuel;
-using System.Text;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -159,7 +160,7 @@ app.MapPost("/api/readings", async (ReadingRequest req, FleetDbContext db,
 }).RequireAuthorization("AdminOnly");
 
 
-
+app.MapQueryEndpoints();
 app.Run();
 
 public record LoginRequest(string Username, string Password);
