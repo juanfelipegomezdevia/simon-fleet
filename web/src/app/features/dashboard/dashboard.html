@@ -1,0 +1,6 @@
+<header>
+  <strong>Simon Fleet</strong>
+  <span>{{ auth.session()?.username }} ({{ auth.session()?.role }})</span>
+  <button type="button" (click)="auth.logout()">Salir</button>
+</header>
+<p>Dashboard en construcción.</p>
