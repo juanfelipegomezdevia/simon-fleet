@@ -1,13 +1,13 @@
-
-import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, OnDestroy, OnInit, computed, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
+import { Tarjeta } from '../../components/tarjeta/tarjeta';
 import { AuthService } from '../../core/auth.service';
 import { FleetStore } from '../../core/fleet.store';
 import { RealtimeService } from '../../core/realtime.service';
+import { FleetMap } from './fleet-map/fleet-map';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe, DecimalPipe],
+  imports: [FleetMap, Tarjeta],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -15,6 +15,8 @@ export class Dashboard implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   protected readonly fleet = inject(FleetStore);
   protected readonly realtime = inject(RealtimeService);
+
+  protected readonly selectedId = signal<number | null>(null);
 
   protected readonly stateLabel = computed(() => {
     switch (this.realtime.state()) {

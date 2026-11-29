@@ -1,0 +1,5 @@
+:host { display: block; position: relative; height: 100%; }
+.map { position: absolute; inset: 0; }
+.notice { position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%);
+          margin: 0; padding: .4rem .8rem; border-radius: 6px;
+          background: #0f172a; color: #fff; font-size: .85rem; z-index: 1; }

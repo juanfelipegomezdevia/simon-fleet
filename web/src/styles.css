@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+.fleet-marker {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #16a34a; border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .5); cursor: pointer;
+  display: grid; place-items: center;
+}
+.fleet-marker svg { width: 18px; height: 18px; fill: #fff; pointer-events: none; }
+.fleet-marker.alert { background: #dc2626; }
+.fleet-marker.selected { outline: 3px solid #2563eb; outline-offset: 2px; }
+html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }

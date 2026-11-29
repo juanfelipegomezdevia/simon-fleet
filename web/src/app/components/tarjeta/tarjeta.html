@@ -1,0 +1,29 @@
+<button type="button" class="card" [class.active]="active()" [class.alert]="device().hasActiveAlert"
+        (click)="picked.emit(device().id)">
+  <div class="top">
+    <strong>{{ device().name }}</strong>
+    @if (device().hasActiveAlert) { <span class="badge">ALERTA</span> }
+  </div>
+  <small>{{ device().code }}</small>
+
+  @if (device().lastReading; as r) {
+    <div class="bar"><div class="fill" [style.width.%]="fuelPercent()"></div></div>
+    <div class="row">
+      <span>{{ r.fuelLiters | number: '1.1-1' }} L</span>
+      <span>{{ r.speedKmh | number: '1.0-0' }} km/h</span>
+      <span>{{ r.temperatureC | number: '1.0-0' }} °C</span>
+    </div>
+    @if (isAdmin()) {
+      <div class="row">
+        <span>Autonomía:
+          @if (device().prediction?.autonomyHours != null) {
+            {{ device().prediction!.autonomyHours | number: '1.2-2' }} h
+          } @else { - }
+        </span>
+      </div>
+    }
+    <small>{{ r.timestamp | date: 'mediumTime' }}</small>
+  } @else {
+    <p class="empty">Sin datos todavía</p>
+  }
+</button>

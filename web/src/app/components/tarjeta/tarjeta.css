@@ -1,0 +1,13 @@
+.card { width: 100%; text-align: left; padding: .75rem; border: 2px solid #e2e8f0;
+        border-radius: 10px; background: #fff; cursor: pointer; font: inherit;
+        display: flex; flex-direction: column; gap: .35rem; }
+.card.active { border-color: #2563eb; }
+.card.alert { background: #fef2f2; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.badge { background: #dc2626; color: #fff; font-size: .7rem; padding: .1rem .5rem; border-radius: 999px; }
+small { color: #64748b; }
+.bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+.fill { height: 100%; background: #16a34a; }
+.card.alert .fill { background: #dc2626; }
+.row { display: flex; gap: 1rem; font-size: .9rem; }
+.empty { margin: 0; color: #64748b; }
