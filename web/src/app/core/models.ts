@@ -69,3 +69,16 @@ export interface AlertMessage {
 }
 
 export type ServerMessage = ReadyMessage | ReadingMessage | AlertMessage;
+
+
+// Respuesta de GET /api/alerts (solo admin)
+export interface AlertItem {
+  id: number;
+  deviceId: number;
+  deviceCode: string;
+  deviceName: string;
+  createdAt: string;
+  resolvedAt: string | null; // null = activa
+  fuelLiters: number;
+  autonomyHours: number;
+}

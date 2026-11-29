@@ -2,6 +2,12 @@
   <strong>Simon Fleet</strong>
   <span class="status" [class.online]="realtime.state() === 'online'">{{ stateLabel() }}</span>
   <span class="user">{{ auth.session()?.username }} ({{ auth.session()?.role }})</span>
+  @if (auth.isAdmin()) {
+    <button type="button" class="alerts-btn" (click)="showAlerts.set(true)">
+      Alertas
+      @if (alerts.activeCount() > 0) { <span class="count">{{ alerts.activeCount() }}</span> }
+    </button>
+  }
   <button type="button" (click)="auth.logout()">Salir</button>
 </header>
 
@@ -22,4 +28,20 @@
 
 @if (selectedDevice(); as d) {
   <app-history-panel [deviceId]="d.id" [deviceName]="d.name" />
+}
+
+@if (auth.isAdmin()) {
+  @if (showAlerts()) {
+    <app-alerts-panel (closed)="showAlerts.set(false)" />
+  }
+
+  @if (alerts.toast(); as t) {
+    <div class="toast" role="alert">
+      <div>
+        <strong>Alerta: {{ t.deviceName }}</strong>
+        <div>Autonomía menor a 1 hora ({{ t.autonomyHours.toFixed(2) }} h)</div>
+      </div>
+      <button type="button" (click)="alerts.dismissToast()" aria-label="Cerrar aviso">✕</button>
+    </div>
+  }
 }

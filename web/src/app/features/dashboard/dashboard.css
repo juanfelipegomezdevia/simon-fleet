@@ -13,3 +13,11 @@ aside { overflow-y: auto; padding: .75rem; display: flex; flex-direction: column
   .layout { grid-template-columns: 1fr; grid-template-rows: 45% 1fr; }
   aside { order: 2; }
 }
+
+.alerts-btn { position: relative; }
+.count { margin-left: .35rem; padding: .05rem .45rem; border-radius: 999px;
+         background: #dc2626; color: #fff; font-size: .75rem; }
+.toast { position: fixed; top: 4rem; left: 50%; transform: translateX(-50%); z-index: 30;
+         display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
+         background: #7f1d1d; color: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); }
+.toast button { background: none; border: 0; color: #fff; cursor: pointer; }

@@ -5,10 +5,12 @@ import { FleetStore } from '../../core/fleet.store';
 import { RealtimeService } from '../../core/realtime.service';
 import { FleetMap } from './fleet-map/fleet-map';
 import { HistoryPanel } from './history-panel/history-panel';
+import { AlertsStore } from '../../core/alerts.store';
+import { AlertsPanel } from './alerts-panel/alerts-panel';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [FleetMap, Tarjeta, HistoryPanel],
+  imports: [FleetMap, Tarjeta, HistoryPanel, AlertsPanel],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -16,6 +18,8 @@ export class Dashboard implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   protected readonly fleet = inject(FleetStore);
   protected readonly realtime = inject(RealtimeService);
+  protected readonly alerts = inject(AlertsStore);
+protected readonly showAlerts = signal(false);
 
   protected readonly selectedId = signal<number | null>(null);
 
@@ -31,10 +35,12 @@ export class Dashboard implements OnInit, OnDestroy {
 );
 
   ngOnInit(): void {
-    void this.fleet.start();
-  }
+  void this.fleet.start();
+  void this.alerts.start();
+}
 
   ngOnDestroy(): void {
-    this.fleet.stop();
-  }
+  this.alerts.stop();
+  this.fleet.stop();
+}
 }

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { API_URL } from './config';
-import { Device, Reading } from './models';
+import { AlertItem, Device, Reading } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class DevicesApi {
@@ -19,4 +19,7 @@ export class DevicesApi {
       }),
     );
   }
+  alerts(): Promise<AlertItem[]> {
+  return firstValueFrom(this.http.get<AlertItem[]>(`${API_URL}/api/alerts`));
+}
 }

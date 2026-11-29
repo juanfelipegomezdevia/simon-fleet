@@ -1,0 +1,31 @@
+<aside class="panel" aria-label="Alertas">
+  <div class="head">
+    <h2>Alertas predictivas</h2>
+    <button type="button" (click)="closed.emit()" aria-label="Cerrar">✕</button>
+  </div>
+
+  @if (store.error()) {
+    <p class="error" role="alert">{{ store.error() }}</p>
+  }
+
+  @if (store.alerts().length === 0 && !store.error()) {
+    <p class="muted">Sin alertas registradas.</p>
+  }
+
+  <ul>
+    @for (a of store.alerts(); track a.id) {
+      <li [class.active]="isActive(a)">
+        <div class="top">
+          <strong>{{ a.deviceName }}</strong>
+          <span class="tag" [class.on]="isActive(a)">{{ isActive(a) ? 'ACTIVA' : 'CERRADA' }}</span>
+        </div>
+        <small>{{ a.deviceCode }}</small>
+        <div>{{ a.fuelLiters | number: '1.1-1' }} L · autonomía {{ a.autonomyHours | number: '1.2-2' }} h</div>
+        <small>
+          {{ a.createdAt | date: 'short' }}
+          @if (!isActive(a)) { · duró {{ duration(a) }} }
+        </small>
+      </li>
+    }
+  </ul>
+</aside>
