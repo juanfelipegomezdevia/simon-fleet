@@ -1,6 +1,51 @@
 <header>
   <strong>Simon Fleet</strong>
-  <span>{{ auth.session()?.username }} ({{ auth.session()?.role }})</span>
+  <span class="status" [class.online]="realtime.state() === 'online'">{{ stateLabel() }}</span>
+  <span class="user">{{ auth.session()?.username }} ({{ auth.session()?.role }})</span>
   <button type="button" (click)="auth.logout()">Salir</button>
 </header>
-<p>Dashboard en construcción.</p>
+
+<main>
+  @if (fleet.error()) {
+    <p class="error" role="alert">{{ fleet.error() }}</p>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Dispositivo</th>
+        <th>Nombre</th>
+        <th>Última lectura</th>
+        <th>Velocidad</th>
+        <th>Combustible</th>
+        @if (auth.isAdmin()) {
+          <th>Autonomía</th>
+          <th>Alerta</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (d of fleet.devices(); track d.id) {
+        <tr>
+          <td>{{ d.code }}</td>
+          <td>{{ d.name }}</td>
+          @if (d.lastReading; as r) {
+            <td>{{ r.timestamp | date: 'mediumTime' }}</td>
+            <td>{{ r.speedKmh | number: '1.0-0' }} km/h</td>
+            <td>{{ r.fuelLiters | number: '1.1-1' }} L</td>
+          } @else {
+            <td colspan="3">Sin datos</td>
+          }
+          @if (auth.isAdmin()) {
+            <td>
+              @if (d.prediction?.autonomyHours != null) {
+                {{ d.prediction!.autonomyHours | number: '1.2-2' }} h
+              } @else { - }
+            </td>
+            <td>{{ d.hasActiveAlert ? 'ACTIVA' : '-' }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</main>

@@ -1,4 +1,10 @@
 header { display: flex; gap: 1rem; align-items: center; padding: .75rem 1rem;
          background: #0f172a; color: #fff; }
-span { margin-left: auto; }
-p { padding: 1rem; }
+.status { margin-left: auto; padding: .2rem .6rem; border-radius: 999px;
+          background: #475569; font-size: .8rem; }
+.status.online { background: #16a34a; }
+main { padding: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem .75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #f1f5f9; font-size: .85rem; }
+.error { color: #b91c1c; }
