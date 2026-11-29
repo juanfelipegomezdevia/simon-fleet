@@ -34,6 +34,12 @@ builder.Services.AddSingleton(new FuelAutonomyPredictor(fuelOptions));
 
 builder.Services.AddSingleton<RealtimeHub>();
 
+builder.Services.AddCors(o => o.AddPolicy("Frontend", policy => policy
+    .WithOrigins(builder.Configuration.GetSection("Cors:Origins").Get<string[]>()
+                 ?? ["http://localhost:4200"])
+    .AllowAnyHeader()
+    .AllowAnyMethod()));
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -51,6 +57,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("Frontend");
 app.UseWebSockets(new WebSocketOptions { KeepAliveInterval = TimeSpan.FromSeconds(30) });
 app.UseAuthentication();
 app.UseAuthorization();
