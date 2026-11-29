@@ -1,13 +1,17 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { DevicesApi } from './devices-api';
-import { LiveDevice, ServerMessage } from './models';
+import { LiveDevice, Reading, ServerMessage } from './models';
 import { RealtimeService } from './realtime.service';
 
 @Injectable({ providedIn: 'root' })
 export class FleetStore {
   private readonly api = inject(DevicesApi);
   private readonly realtime = inject(RealtimeService);
+// Última lectura recibida en vivo; las gráficas la usan para añadir puntos
+  private readonly _liveReading = signal<{ deviceId: number; reading: Reading } | null>(null);
+  readonly liveReading = this._liveReading.asReadonly();
+
   private sub: Subscription | null = null;
 
   private readonly _devices = signal<LiveDevice[]>([]);

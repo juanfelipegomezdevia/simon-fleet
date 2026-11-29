@@ -1,0 +1,4 @@
+:host { display: block; }
+h3 { margin: 0 0 .25rem; font-size: .9rem; color: #0f172a; }
+small { color: #64748b; font-weight: normal; }
+.box { position: relative; height: 160px; }

@@ -4,10 +4,11 @@ import { AuthService } from '../../core/auth.service';
 import { FleetStore } from '../../core/fleet.store';
 import { RealtimeService } from '../../core/realtime.service';
 import { FleetMap } from './fleet-map/fleet-map';
+import { HistoryPanel } from './history-panel/history-panel';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [FleetMap, Tarjeta],
+  imports: [FleetMap, Tarjeta, HistoryPanel],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -25,6 +26,9 @@ export class Dashboard implements OnInit, OnDestroy {
       default: return 'Sin conexión';
     }
   });
+  protected readonly selectedDevice = computed(
+  () => this.fleet.devices().find((d) => d.id === this.selectedId()) ?? null,
+);
 
   ngOnInit(): void {
     void this.fleet.start();

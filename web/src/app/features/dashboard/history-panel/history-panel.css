@@ -1,0 +1,9 @@
+section { padding: .75rem 1rem; background: #fff; border-top: 1px solid #e2e8f0; }
+h2 { margin: 0 0 .5rem; font-size: 1rem; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.muted { color: #64748b; margin: 0 0 .5rem; }
+.error { color: #b91c1c; margin: 0 0 .5rem; }
+
+@media (max-width: 800px) {
+  .charts { grid-template-columns: 1fr; }
+}

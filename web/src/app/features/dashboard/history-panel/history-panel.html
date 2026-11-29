@@ -1,0 +1,16 @@
+<section>
+  <h2>{{ deviceName() }} · últimos 60 min</h2>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  } @else if (loading()) {
+    <p class="muted">Cargando historial…</p>
+  } @else if (readings().length === 0) {
+    <p class="muted">Sin lecturas en este período.</p>
+  }
+
+  <div class="charts">
+    <app-line-chart title="Velocidad" unit="km/h" color="#2563eb" [points]="speedPoints" />
+    <app-line-chart title="Combustible" unit="L" color="#16a34a" [points]="fuelPoints" />
+  </div>
+</section>

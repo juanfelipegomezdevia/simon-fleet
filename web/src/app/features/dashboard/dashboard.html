@@ -19,3 +19,7 @@
   <app-fleet-map [devices]="fleet.devices()" [selectedId]="selectedId()"
                  (selected)="selectedId.set($event)" />
 </div>
+
+@if (selectedDevice(); as d) {
+  <app-history-panel [deviceId]="d.id" [deviceName]="d.name" />
+}
