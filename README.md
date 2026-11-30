@@ -17,7 +17,7 @@ Sistema de monitoreo IoT para flotas vehiculares: ingesta de sensores, alerta pr
 
 ## Video
 
-[Ver el video explicativo](PEGA_AQUI_LA_URL_DEL_VIDEO)
+[Ver el video explicativo](https://youtu.be/6HHSdfaMEbo)
 
 ## Usuarios de prueba
 
