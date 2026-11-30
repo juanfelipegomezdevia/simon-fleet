@@ -1,6 +1,8 @@
 <section>
   <h2>{{ deviceName() }} · últimos 60 min</h2>
-
+    @if (cachedAt(); as t) {
+    <p class="muted">Datos guardados a las {{ t | date: 'mediumTime' }} (sin conexión con el servidor).</p>
+    }
   @if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
   } @else if (loading()) {

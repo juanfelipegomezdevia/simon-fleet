@@ -7,10 +7,11 @@ import { FleetMap } from './fleet-map/fleet-map';
 import { HistoryPanel } from './history-panel/history-panel';
 import { AlertsStore } from '../../core/alerts.store';
 import { AlertsPanel } from './alerts-panel/alerts-panel';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [FleetMap, Tarjeta, HistoryPanel, AlertsPanel],
+  imports: [FleetMap, Tarjeta, HistoryPanel, AlertsPanel, DatePipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })

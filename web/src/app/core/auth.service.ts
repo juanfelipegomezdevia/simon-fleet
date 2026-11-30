@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { API_URL } from './config';
 import { LoginResponse, Session } from './models';
+import { OfflineCache } from './offline-cache';
 
 const STORAGE_KEY = 'fleet.session';
 
@@ -22,6 +23,7 @@ function readExpiry(token: string): number | null {
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
+  private readonly cache = inject(OfflineCache);
 
   private readonly _session = signal<Session | null>(this.load());
 
@@ -52,6 +54,7 @@ export class AuthService {
   }
 
   logout(): void {
+    void this.cache.clear();
     localStorage.removeItem(STORAGE_KEY);
     this._session.set(null);
     void this.router.navigate(['/login']);

@@ -10,7 +10,11 @@
   }
   <button type="button" (click)="auth.logout()">Salir</button>
 </header>
-
+@if (fleet.cachedAt(); as t) {
+  <div class="offline-banner" role="status">
+    Sin conexión con el servidor. Mostrando datos guardados a las {{ t | date: 'mediumTime' }}.
+  </div>
+}
 <div class="layout">
   <aside>
     @if (fleet.error()) {

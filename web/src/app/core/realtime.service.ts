@@ -22,6 +22,14 @@ export class RealtimeService {
   readonly messages$ = this._messages.asObservable();
 
   readonly state = signal<ConnectionState>('offline');
+    // Sube cada vez que el WebSocket se recupera tras una caída. Los stores lo usan para re-sincronizar
+  readonly reconnects = signal(0);
+  private hadDrop = false;
+
+  constructor() {
+    // Si el navegador recupera la red, no esperamos el backoff: reintentamos ya
+    window.addEventListener('online', () => this.retryNow());
+  }
 
   connect(): void {
     if (this.wanted) return;
@@ -38,6 +46,7 @@ export class RealtimeService {
     ws?.close();
     this.state.set('offline');
     this.attempts = 0;
+    this.hadDrop = false;
   }
 
   private open(): void {
@@ -63,17 +72,24 @@ export class RealtimeService {
         return; // mensaje que no entendemos: se ignora
       }
       if (msg.type === 'ready') {
-        this.attempts = 0; // conexión sana: se reinicia el backoff
+        this.attempts = 0;
         this.state.set('online');
+        if (this.hadDrop) {
+          this.hadDrop = false;
+          this.reconnects.update((n) => n + 1);
+        }
       }
       this._messages.next(msg);
     };
 
     ws.onclose = () => {
-      if (this.socket !== ws) return; // cierre provocado por nosotros
+      if (this.socket !== ws) return;
       this.socket = null;
       this.state.set('offline');
-      if (this.wanted) this.scheduleReconnect();
+      if (this.wanted) {
+        this.hadDrop = true;
+        this.scheduleReconnect();
+      }
     };
   }
 
@@ -84,4 +100,12 @@ export class RealtimeService {
     this.attempts++;
     this.timer = setTimeout(() => this.open(), delay);
   }
+
+  private retryNow(): void {
+  if (!this.wanted || this.socket) return; // no queremos conexión, o ya hay un intento en curso
+  if (this.timer) clearTimeout(this.timer);
+  this.timer = null;
+  this.attempts = 0;
+  this.open();
+}
 }
