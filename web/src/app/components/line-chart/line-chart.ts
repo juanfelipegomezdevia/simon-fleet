@@ -69,10 +69,14 @@ export class LineChart implements OnDestroy {
     const chart = this.chart;
     if (!chart) return; // aún no se creó; afterNextRender lo vuelve a llamar
 
+    const dataset = chart.data.datasets[0];
+    dataset.borderColor = this.color();
+    dataset.backgroundColor = this.color() + '22';
+
     chart.data.labels = points.map((p) =>
       new Date(p.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
     );
-    chart.data.datasets[0].data = points.map((p) => p.value);
+    dataset.data = points.map((p) => p.value);
     chart.update('none');
   }
 }
